@@ -1,7 +1,7 @@
 
 # TCGA survival analysis of CD24 in colorectal cancer
 
-This folder contains scripts used to analyze publicly available TCGA colorectal cancer datasets (COAD and READ) to evaluate the prognostic value of CD24 expression..
+This folder contains scripts used to analyze publicly available TCGA colorectal cancer datasets (COAD and READ) to evaluate the prognostic value of CD24 expression.
 
 ---
 
@@ -41,7 +41,7 @@ Scripts should be run in the order listed below:
 
 **Purpose** - Output master analysis table from input files.
 
-**Inputs** - Downloaded from UCSC Xena Browswer (https://xenabrowser.net/).
+**Inputs** - Downloaded from UCSC Xena Browser (https://xenabrowser.net/).
 
 Gene expression matrices 
 - COAD: https://gdc-hub.s3.us-east-1.amazonaws.com/download/TCGA-COAD.star_fpkm-uq.tsv.gz
