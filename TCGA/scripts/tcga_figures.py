@@ -690,9 +690,11 @@ def main():
     df = df[df["stage"].isin(["I", "II", "III", "IV"])].copy()
     has_pfi = df[["pfi_time", "pfi_event"]].dropna().shape[0] > 0
 
-    # CD24 binary for clinical table only (overall median)
-    median_cd24 = df["CD24_expr"].median()
-    df["CD24_binary"] = np.where(df["CD24_expr"] >= median_cd24, "High", "Low")
+    # CD24 binary for clinical table - median split computed within each stage
+    df["CD24_binary"] = np.where(
+        df["CD24_expr"] >= df.groupby("stage")["CD24_expr"].transform("median"),
+        "High", "Low"
+    )
 
     stage_map = {
         "Stage I": df[df["stage"] == "I"].copy(),
